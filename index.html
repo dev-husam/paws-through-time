@@ -8,12 +8,14 @@
   <meta name="theme-color" content="#2B1E3F">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://dev-husam.github.io/paws-through-time/">
+  <meta property="og:url" content="https://dev-husam.github.io/paws-through-time/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Paws Through Time">
   <meta property="og:description" content="One door. Any century. 60-second animated history with Lavi the cat.">
   <meta property="og:image" content="https://dev-husam.github.io/paws-through-time/assets/img/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -25,8 +27,9 @@
   <nav aria-label="Sections">
     <a href="#episodes">Episodes</a>
     <a href="#lavi">Meet Lavi</a>
+    <a href="#follow">Follow</a>
     <a href="#press">Press kit</a>
-    <a class="btn btn-small" href="https://www.youtube.com/@husammaher" target="_blank" rel="noopener">Watch</a>
+    <a class="btn btn-small" href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">Watch</a>
   </nav>
 </header>
 
@@ -34,62 +37,201 @@
 
   <section class="hero">
     <div class="hero-text">
-      <p class="pill">Animated history Shorts</p>
       <h1>Paws Through <span>Time</span></h1>
       <p class="tagline">One door. Any century.</p>
-      <p class="lead">Lavi the cat opens a glowing door into the past and lands right inside the moment: Roman chariot races, Baghdad’s House of Wisdom, the lab where a candy bar melted. Real history, 60 seconds at a time.</p>
+      <p class="lead">Lavi the cat opens a glowing door and lands right inside history: Roman chariot races, Baghdad’s House of Wisdom, the lab where a candy bar melted. Surprising stories in about a minute, and when a famous one is shaky, we say so.</p>
       <div class="cta">
-        <a class="btn" href="https://www.youtube.com/@husammaher" target="_blank" rel="noopener">Watch on YouTube</a>
-        <a class="btn btn-ghost" href="#episodes">See the episodes</a>
+        <a class="btn" href="#latest">Watch the latest</a>
+        <a class="btn btn-ghost random" href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">Open a random door</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art">
       <div class="portal"></div>
-      <img src="assets/img/lavi-fullbody-wave.png" alt="" class="hero-lavi">
+      <img src="assets/img/lavi-fullbody-wave.webp" alt="Lavi, a white and lavender cat in a purple hoodie, waving from a glowing portal" class="hero-lavi" width="640" height="1120">
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
     </div>
   </section>
 
+  <section id="latest" class="section latest">
+    <a class="latest-poster" href="https://www.youtube.com/shorts/IRVvEGxGuPA" target="_blank" rel="noopener" aria-label="Play the latest episode"><img src="assets/episodes/rabbit.webp" alt="" width="360" height="640"><span class="play" aria-hidden="true"></span></a>
+    <div class="latest-text">
+      <h2>Latest episode</h2>
+      <p class="era">France · 1800s</p>
+      <h3>Napoleon lost a battle… to bunnies?!</h3>
+      <p class="blurb">A thousand hungry rabbits at a hunt near Paris. It’s a famous story, and it may well be exaggerated.</p>
+      <a class="btn latest-watch" href="https://www.youtube.com/shorts/IRVvEGxGuPA" target="_blank" rel="noopener">Watch now</a>
+      <p class="next" hidden></p>
+    </div>
+  </section>
+
   <section id="episodes" class="section">
-    <h2>Episodes</h2>
-    <p class="section-lead">Each Short is a surprising true story in under a minute. New ones unlock here the moment they go live.</p>
-    <div class="grid episodes">
-      <!-- data-release: when the Short goes public (ISO, Kuwait time) -->
-      <article class="ep" data-release="2026-12-11T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">🏛️</span><span class="era">Ancient Rome</span></div>
-        <h3>What if a cat crashed a Roman chariot race?</h3>
-        <p>The Circus Maximus held about 150,000 people. Four teams, seven laps, and drivers tied to their own reins.</p>
-        <a class="watch" href="https://youtube.com/shorts/SIW0wy3ZESM" target="_blank" rel="noopener">Watch the Short</a>
+    <h2>All episodes</h2>
+    <div class="tools" hidden>
+      <div class="chips" role="group" aria-label="Filter by topic">
+        <button type="button" data-topic="" aria-pressed="true">All</button>
+        <button type="button" data-topic="inventions" aria-pressed="false">Inventions</button>
+        <button type="button" data-topic="food" aria-pressed="false">Food &amp; drink</button>
+        <button type="button" data-topic="ancient" aria-pressed="false">Long ago</button>
+        <button type="button" data-topic="odd" aria-pressed="false">Odd stories</button>
+      </div>
+      <label class="sort">Order <select><option value="new">Newest first</option><option value="old">Oldest history first</option></select></label>
+    </div>
+    <p class="count" aria-live="polite"></p>
+    <!-- One <article class="ep"> per Short. How to add one: see README.md -->
+    <div class="episodes">
+      <article class="ep soon" id="treadmill" data-yt="cZ5_PW5dra4" data-release="2027-01-01T09:00:00+03:00" data-year="1818" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/treadmill.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1818</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">England</p>
+        <h3><a href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">Your gym treadmill was a prison punishment?!</a></h3>
+        <p class="blurb">A giant wheel of steps, up to six hours a day. Prisoners called it “the everlasting staircase”.</p>
+        <p class="soon-label">Coming soon</p>
       </article>
-      <article class="ep" data-release="2026-12-12T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">📚</span><span class="era">Baghdad · about 1,200 years ago</span></div>
-        <h3>Where does the word “algorithm” come from?</h3>
-        <p>The House of Wisdom, cheap paper, and a mathematician named al-Khwarizmi.</p>
-        <a class="watch" href="https://youtube.com/shorts/aXJL-rrT6ms" target="_blank" rel="noopener">Watch the Short</a>
+      <article class="ep soon" id="grapes" data-yt="GUuzwN8ZXVQ" data-release="2026-12-31T09:00:00+03:00" data-year="1909" data-topics="food odd">
+        <div class="poster"><img src="assets/episodes/grapes.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1900s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Spain</p>
+        <h3><a href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">Why does Spain eat 12 grapes at midnight?!</a></h3>
+        <p class="blurb">Twelve bells, twelve grapes, about three seconds each. Nobody agrees on who started it.</p>
+        <p class="soon-label">Coming soon</p>
       </article>
-      <article class="ep" data-release="2026-12-13T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">🍺</span><span class="era">Ancient Egypt · 3,000+ years ago</span></div>
-        <h3>Ancient Egypt’s sick notes: “brewing beer”</h3>
-        <p>A scribe’s attendance list for the royal tomb builders, now in the British Museum.</p>
-        <a class="watch" href="https://youtube.com/shorts/dKh1Rd4rT-Q" target="_blank" rel="noopener">Watch the Short</a>
+      <article class="ep soon" id="pig" data-yt="Sj2i7qLeXWE" data-release="2026-12-30T09:00:00+03:00" data-year="1859" data-topics="odd">
+        <div class="poster"><img src="assets/episodes/pig.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1859</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">San Juan Island</p>
+        <h3><a href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">Two countries almost went to war over a pig?!</a></h3>
+        <p class="blurb">One pig, one potato patch, then soldiers, cannons and warships. The only casualty was the pig.</p>
+        <p class="soon-label">Coming soon</p>
       </article>
-      <article class="ep" data-release="2026-12-14T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">☕</span><span class="era">Ethiopia &amp; Yemen</span></div>
-        <h3>Was coffee discovered by dancing goats?</h3>
-        <p>Probably not, but the real story of the first coffee drinkers is just as good.</p>
-        <a class="watch" href="https://youtube.com/shorts/oZiaU0rqehg" target="_blank" rel="noopener">Watch the Short</a>
+      <article class="ep" id="rabbit" data-yt="IRVvEGxGuPA" data-release="2026-12-28T09:00:00+03:00" data-year="1807" data-topics="odd">
+        <div class="poster"><img src="assets/episodes/rabbit.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1800s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">France</p>
+        <h3><a href="https://www.youtube.com/shorts/IRVvEGxGuPA" target="_blank" rel="noopener">Napoleon lost a battle… to bunnies?!</a></h3>
+        <p class="blurb">A thousand hungry rabbits at a hunt near Paris. It’s a famous story, and it may well be exaggerated.</p>
+        <p class="soon-label"></p>
       </article>
-      <article class="ep" data-release="2026-12-15T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">🐕</span><span class="era">Switzerland · 1941</span></div>
-        <h3>Velcro was invented because of a dog</h3>
-        <p>A mountain walk, a dog covered in burrs, and a microscope.</p>
-        <a class="watch" href="https://youtube.com/shorts/UDg1UGx5A5A" target="_blank" rel="noopener">Watch the Short</a>
+      <article class="ep" id="dexter" data-yt="qgNz1VVaUOY" data-release="2026-12-27T09:00:00+03:00" data-year="1795" data-topics="odd">
+        <div class="poster"><img src="assets/episodes/dexter.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1790s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Massachusetts</p>
+        <h3><a href="https://www.youtube.com/shorts/qgNz1VVaUOY" target="_blank" rel="noopener">He made the dumbest deals ever… and got rich</a></h3>
+        <p class="blurb">Bed warmers to the Caribbean, coal to Newcastle. Timothy Dexter told most of these tales himself, so take them with a pinch of salt.</p>
+        <p class="soon-label"></p>
       </article>
-      <article class="ep" data-release="2026-12-16T09:00:00+03:00">
-        <div class="ep-top"><span class="emoji">🍫</span><span class="era">USA · 1940s</span></div>
-        <h3>The microwave was invented because a candy bar melted</h3>
-        <p>Percy Spencer, a radar magnetron, and popcorn all over the lab.</p>
-        <a class="watch" href="https://youtube.com/shorts/LXgS-VN3jk4" target="_blank" rel="noopener">Watch the Short</a>
+      <article class="ep" id="emu" data-yt="dIadzNnKDP8" data-release="2026-12-26T09:00:01+03:00" data-year="1932" data-topics="odd">
+        <div class="poster"><img src="assets/episodes/emu.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1932</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Australia</p>
+        <h3><a href="https://www.youtube.com/shorts/dIadzNnKDP8" target="_blank" rel="noopener">Australia went to war… against birds (and lost)</a></h3>
+        <p class="blurb">Soldiers with machine guns against around 20,000 emus. The emus split up and outran them.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="phone" data-yt="CDBo_J8g6RI" data-release="2026-12-26T09:00:00+03:00" data-year="1927" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/phone.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1927</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">New York to London</p>
+        <h3><a href="https://www.youtube.com/shorts/CDBo_J8g6RI" target="_blank" rel="noopener">This phone call cost $75… for 3 minutes</a></h3>
+        <p class="blurb">The first public phone service across the Atlantic. Callers kept it short. Very short.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="santa" data-yt="lzoJVudXR_U" data-release="2026-12-25T09:00:00+03:00" data-year="1965" data-topics="odd">
+        <div class="poster"><img src="assets/episodes/santa.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1965</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Earth orbit</p>
+        <h3><a href="https://www.youtube.com/shorts/lzoJVudXR_U" target="_blank" rel="noopener">Astronauts reported a UFO… in a red suit</a></h3>
+        <p class="blurb">A strange radio call, a smuggled harmonica, and the first music ever played from space.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="coinbox" data-yt="NcPs88qumwk" data-release="2026-12-24T09:00:00+03:00" data-year="1972" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/coinbox.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1972</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">California</p>
+        <h3><a href="https://www.youtube.com/shorts/NcPs88qumwk" target="_blank" rel="noopener">This game “broke” from too many coins</a></h3>
+        <p class="blurb">A bar owner called to say the new arcade game had stopped. The coin box was jammed full of quarters.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="carrot" data-yt="LUlFjhEXxPQ" data-release="2026-12-23T09:00:00+03:00" data-year="1600" data-topics="food">
+        <div class="poster"><img src="assets/episodes/carrot.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1600s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">The Netherlands</p>
+        <h3><a href="https://www.youtube.com/shorts/LUlFjhEXxPQ" target="_blank" rel="noopener">Carrots used to be purple</a></h3>
+        <p class="blurb">Then Dutch farmers grew a bright orange one. The royal-family story? Scientists say that’s probably a myth.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="ketchup" data-yt="Dci3d_19Es4" data-release="2026-12-22T09:00:00+03:00" data-year="1834" data-topics="food">
+        <div class="poster"><img src="assets/episodes/ketchup.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1834</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">USA</p>
+        <h3><a href="https://www.youtube.com/shorts/Dci3d_19Es4" target="_blank" rel="noopener">Ketchup was sold as medicine</a></h3>
+        <p class="blurb">A doctor said tomatoes could cure an upset stomach, and “tomato pills” flew off the shelves.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="bubblewrap" data-yt="lBQ337D4_QU" data-release="2026-12-21T09:00:00+03:00" data-year="1957" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/bubblewrap.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1957</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">New Jersey</p>
+        <h3><a href="https://www.youtube.com/shorts/lBQ337D4_QU" target="_blank" rel="noopener">Bubble wrap was supposed to be wallpaper</a></h3>
+        <p class="blurb">Two engineers, two shower curtains, and a lot of trapped air that nobody wanted on their walls.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="basketball" data-yt="OJKxLSjib8I" data-release="2026-12-20T09:00:00+03:00" data-year="1891" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/basketball.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1891</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Springfield, Massachusetts</p>
+        <h3><a href="https://www.youtube.com/shorts/OJKxLSjib8I" target="_blank" rel="noopener">The first basketball hoop had a bottom</a></h3>
+        <p class="blurb">Two peach baskets on a balcony, and a climb up the ladder after every single basket.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="elevator" data-yt="vfueyVqdbVs" data-release="2026-12-19T09:00:00+03:00" data-year="1854" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/elevator.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1854</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">New York</p>
+        <h3><a href="https://www.youtube.com/shorts/vfueyVqdbVs" target="_blank" rel="noopener">He stood on an elevator and told them to cut the rope</a></h3>
+        <p class="blurb">Elisha Otis trusted his new safety brake in front of a whole crowd. It dropped a few inches… and stopped.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="mouse" data-yt="x0vMqktnirA" data-release="2026-12-18T09:00:00+03:00" data-year="1964" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/mouse.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1964</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">California</p>
+        <h3><a href="https://www.youtube.com/shorts/x0vMqktnirA" target="_blank" rel="noopener">Why is it called a computer mouse?</a></h3>
+        <p class="blurb">The first one was a wooden box on two metal wheels, with a cord that looked like a tail.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="webcam" data-yt="x0aZYqkvelk" data-release="2026-12-17T09:00:00+03:00" data-year="1991" data-topics="inventions food">
+        <div class="poster"><img src="assets/episodes/webcam.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1991</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Cambridge, England</p>
+        <h3><a href="https://www.youtube.com/shorts/x0aZYqkvelk" target="_blank" rel="noopener">The first webcam was made to watch a coffee pot</a></h3>
+        <p class="blurb">Tired of walking to an empty pot, researchers pointed a camera at it. Then the whole world watched.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="microwave" data-yt="LXgS-VN3jk4" data-release="2026-12-16T09:00:00+03:00" data-year="1945" data-topics="inventions food">
+        <div class="poster"><img src="assets/episodes/microwave.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1940s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">USA</p>
+        <h3><a href="https://www.youtube.com/shorts/LXgS-VN3jk4" target="_blank" rel="noopener">The microwave was invented because a candy bar melted</a></h3>
+        <p class="blurb">Percy Spencer, a radar magnetron, and popcorn all over the lab.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="velcro" data-yt="UDg1UGx5A5A" data-release="2026-12-15T09:00:00+03:00" data-year="1941" data-topics="inventions">
+        <div class="poster"><img src="assets/episodes/velcro.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1941</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Switzerland</p>
+        <h3><a href="https://www.youtube.com/shorts/UDg1UGx5A5A" target="_blank" rel="noopener">Velcro was invented because of a dog</a></h3>
+        <p class="blurb">A mountain walk, a dog covered in burrs, and a microscope.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="coffee" data-yt="oZiaU0rqehg" data-release="2026-12-14T09:00:00+03:00" data-year="1425" data-topics="food ancient">
+        <div class="poster"><img src="assets/episodes/coffee.webp" alt="" width="360" height="640" loading="lazy"><span class="year">1400s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Ethiopia &amp; Yemen</p>
+        <h3><a href="https://www.youtube.com/shorts/oZiaU0rqehg" target="_blank" rel="noopener">Did dancing goats discover coffee?</a></h3>
+        <p class="blurb">Probably not, but the real story of the first coffee drinkers is just as good.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="egypt" data-yt="dKh1Rd4rT-Q" data-release="2026-12-13T09:00:00+03:00" data-year="-1250" data-topics="food ancient">
+        <div class="poster"><img src="assets/episodes/egypt.webp" alt="" width="360" height="640" loading="lazy"><span class="year">3,000+ years ago</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Ancient Egypt</p>
+        <h3><a href="https://www.youtube.com/shorts/dKh1Rd4rT-Q" target="_blank" rel="noopener">Ancient Egyptians skipped work to brew beer</a></h3>
+        <p class="blurb">A scribe’s attendance list for the royal tomb builders, now in the British Museum.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="baghdad" data-yt="aXJL-rrT6ms" data-release="2026-12-12T09:00:00+03:00" data-year="825" data-topics="ancient inventions">
+        <div class="poster"><img src="assets/episodes/baghdad.webp" alt="" width="360" height="640" loading="lazy"><span class="year">800s</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Baghdad</p>
+        <h3><a href="https://www.youtube.com/shorts/aXJL-rrT6ms" target="_blank" rel="noopener">“Algorithm” is named after a man from Baghdad</a></h3>
+        <p class="blurb">The House of Wisdom, cheap paper, and a mathematician named al-Khwarizmi.</p>
+        <p class="soon-label"></p>
+      </article>
+      <article class="ep" id="rome" data-yt="SIW0wy3ZESM" data-release="2026-12-11T09:00:00+03:00" data-year="100" data-topics="ancient">
+        <div class="poster"><img src="assets/episodes/rome.webp" alt="" width="360" height="640" loading="lazy"><span class="year">Ancient Rome</span><span class="play" aria-hidden="true"></span></div>
+        <p class="era">Circus Maximus</p>
+        <h3><a href="https://www.youtube.com/shorts/SIW0wy3ZESM" target="_blank" rel="noopener">Roman chariot drivers tied the reins to their waist</a></h3>
+        <p class="blurb">Four teams, seven laps, and a racetrack that held about 150,000 people. Then a cat turned up.</p>
+        <p class="soon-label"></p>
       </article>
     </div>
   </section>
@@ -99,7 +241,7 @@
       <h2>Meet Lavi</h2>
       <p>Lavi is a curious, friendly cat from today: white fur, a lavender patch on the head, a big purple hoodie, and headphones that never come off. Lavi asks the questions you’re thinking (“Wait… <em>that’s</em> how it started?!”), reacts big, and is always polite to the people of the past.</p>
       <h3>How Lavi time-travels</h3>
-      <p>A glowing cyan portal opens: under Lavi’s paws, on a kitchen counter, or as a door in the air. Lavi steps through, lands right inside the moment, and waves goodbye at the end. The portal is the only magic in the show; everything on the other side is real history.</p>
+      <p>A glowing cyan portal opens: under Lavi’s paws, on a kitchen counter, or as a door in the air. Lavi steps through, lands right inside the moment, and waves goodbye at the end. The portal is the only magic in the show; the stories on the other side come from real history.</p>
       <p class="catch">“Next stop… the past!”</p>
     </div>
     <ul class="stickers" aria-label="Lavi's four reactions">
@@ -108,6 +250,15 @@
       <li><img src="assets/stickers/lavi-thinking.png" alt="Lavi, thinking" width="512" height="512" loading="lazy"><span>Thinking</span></li>
       <li><img src="assets/stickers/lavi-waving.png" alt="Lavi, waving" width="512" height="512" loading="lazy"><span>Waving</span></li>
     </ul>
+  </section>
+
+  <section id="follow" class="section">
+    <h2>Follow Lavi</h2>
+    <div class="downloads">
+      <a class="dl" href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener"><b>YouTube</b><span>@lavi.stories · every episode</span></a>
+      <a class="dl" href="https://www.tiktok.com/@lavi.stories" target="_blank" rel="noopener"><b>TikTok</b><span>@lavi.stories</span></a>
+      <a class="dl" href="https://www.facebook.com/pawsthroughtime" target="_blank" rel="noopener"><b>Facebook</b><span>@pawsthroughtime</span></a>
+    </div>
   </section>
 
   <section id="press" class="section press">
@@ -127,10 +278,22 @@
 
 <footer class="foot">
   <img src="assets/img/pawsthroughtime-primary-reversed.png" alt="Paws Through Time, with Lavi the time-travelling cat" class="foot-logo">
-  <p>© 2026 husam maher · <a href="https://www.youtube.com/@husammaher" target="_blank" rel="noopener">YouTube</a></p>
+  <p class="foot-links"><a href="https://www.youtube.com/@lavi.stories" target="_blank" rel="noopener">YouTube</a> <a href="https://www.tiktok.com/@lavi.stories" target="_blank" rel="noopener">TikTok</a> <a href="https://www.facebook.com/pawsthroughtime" target="_blank" rel="noopener">Facebook</a></p>
+  <p>© 2026 husam maher</p>
   <p class="small">Lavi and Paws Through Time are original characters and artwork. Fonts: Fredoka and Nunito (SIL Open Font License).</p>
 </footer>
 
-<script src="script.js"></script>
+<dialog class="player" aria-labelledby="player-title">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <div class="frame"></div>
+  <div class="player-text">
+    <p class="era"></p>
+    <h2 id="player-title"></h2>
+    <p class="blurb"></p>
+    <div class="cta"><button type="button" class="btn btn-small another">Another door</button> <a class="yt" target="_blank" rel="noopener">Open on YouTube</a></div>
+  </div>
+</dialog>
+
+<script src="script.js?v=3"></script>
 </body>
 </html>
